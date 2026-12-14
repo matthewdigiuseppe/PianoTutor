@@ -46,7 +46,15 @@ final class StarterLibraryTests: XCTestCase {
             XCTAssertTrue(score.notes.contains { $0.hand == .right }, "\(entry.id) has no right hand")
             XCTAssertTrue(score.notes.allSatisfy { $0.duration > 0 && $0.onset >= 0 }, entry.id)
             XCTAssertTrue(score.notes.allSatisfy { $0.end <= score.totalBeats + 1e-6 }, entry.id)
-            XCTAssertGreaterThan(score.tempoMap.seconds(atBeat: score.totalBeats), 5, entry.id)
+            let seconds = score.tempoMap.seconds(atBeat: score.totalBeats)
+            XCTAssertGreaterThan(seconds, 5, entry.id)
+            let left = score.notes.filter { $0.hand == .left }
+            let right = score.notes.filter { $0.hand == .right }
+            let meanLeft = left.reduce(0) { $0 + $1.pitch } / max(left.count, 1)
+            let meanRight = right.reduce(0) { $0 + $1.pitch } / max(right.count, 1)
+            XCTAssertLessThan(meanLeft, meanRight, "\(entry.id): hands look swapped")
+            print("LIBRARY \(entry.id): \(score.bars.count) bars, \(right.count) RH (mean \(meanRight)) / \(left.count) LH (mean \(meanLeft)), "
+                  + "\(Int(score.tempos[0].bpm)) bpm, \(Int(seconds)) s, range \(score.pitchRange!)")
         }
     }
 

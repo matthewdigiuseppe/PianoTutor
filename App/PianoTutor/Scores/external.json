@@ -1,0 +1,182 @@
+[
+  {
+    "id": "fur-elise",
+    "file": "fur-elise.mid",
+    "title": "Für Elise, WoO 59",
+    "composer": "Ludwig van Beethoven",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Stelios Samelis)",
+    "edition": "Breitkopf & Härtel, 1888",
+    "mutopiaId": "Mutopia-2015/08/18-931",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BeethovenLv/WoO59/fur_Elise_WoO59/fur_Elise_WoO59.ly",
+    "difficulty": 4,
+    "tags": [
+      "classical"
+    ]
+  },
+  {
+    "id": "bach-prelude-in-c-bwv846",
+    "file": "bach-prelude-in-c-bwv846.mid",
+    "title": "Prelude in C major, BWV 846",
+    "composer": "Johann Sebastian Bach",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Tobias Erbsland)",
+    "edition": "Unknown",
+    "mutopiaId": "Mutopia-2011/09/12-5",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.ly",
+    "difficulty": 3,
+    "tags": [
+      "classical",
+      "baroque"
+    ]
+  },
+  {
+    "id": "minuet-in-g-bwv-anh-114",
+    "file": "minuet-in-g-bwv-anh-114.mid",
+    "title": "Minuet in G major, BWV Anh. 114",
+    "composer": "Christian Petzold (attrib. J. S. Bach)",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Allen Garvin)",
+    "edition": "Bach-Gesellschaft",
+    "mutopiaId": "Mutopia-2017/01/19-75",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BachJS/BWVAnh114/anna-magdalena-04/anna-magdalena-04.ly",
+    "difficulty": 2,
+    "tags": [
+      "classical",
+      "baroque"
+    ]
+  },
+  {
+    "id": "chopin-prelude-op28-no4",
+    "file": "chopin-prelude-op28-no4.mid",
+    "title": "Prelude in E minor, Op. 28 No. 4",
+    "composer": "Frédéric Chopin",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=468",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Magnus Lewis-Smith)",
+    "edition": "Peters, 1879",
+    "mutopiaId": "Mutopia-2016/10/28-468",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/ChopinFF/O28/Chop-28-4/Chop-28-4.ly",
+    "difficulty": 3,
+    "tags": [
+      "classical",
+      "romantic"
+    ]
+  },
+  {
+    "id": "clair-de-lune",
+    "file": "clair-de-lune.mid",
+    "title": "Clair de Lune (Suite bergamasque)",
+    "composer": "Claude Debussy",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Keith OHara)",
+    "edition": "E. Fromont (1905)",
+    "mutopiaId": "Mutopia-2010/12/21-1778",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/DebussyC/L75/debussy_Ste_Bergamesq_Clair/debussy_Ste_Bergamesq_Clair.ly",
+    "difficulty": 5,
+    "tags": [
+      "classical"
+    ]
+  },
+  {
+    "id": "debussy-arabesque-no1",
+    "file": "debussy-arabesque-no1.mid",
+    "title": "Arabesque No. 1",
+    "composer": "Claude Debussy",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1777",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Keith OHara)",
+    "edition": "Durand et Fils (1904)",
+    "mutopiaId": "Mutopia-2011/10/25-1777",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/DebussyC/L66/debussy_Arabesque_1/debussy_Arabesque_1.ly",
+    "difficulty": 5,
+    "tags": [
+      "classical"
+    ]
+  },
+  {
+    "id": "gymnopedie-no1",
+    "file": "gymnopedie-no1.mid",
+    "title": "Gymnopédie No. 1",
+    "composer": "Erik Satie",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Evin Robertson)",
+    "edition": "Dover Edition",
+    "mutopiaId": "Mutopia-2014/12/14-37",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/SatieE/gymnopedie_1/gymnopedie_1.ly",
+    "difficulty": 3,
+    "tags": [
+      "classical"
+    ]
+  },
+  {
+    "id": "the-entertainer",
+    "file": "the-entertainer.mid",
+    "title": "The Entertainer",
+    "composer": "Scott Joplin",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Chris Sawer)",
+    "edition": "Reproduction of original edition (1902)",
+    "mutopiaId": "Mutopia-2016/11/25-263",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/JoplinS/entertainer/entertainer.ly",
+    "difficulty": 4,
+    "tags": [
+      "ragtime"
+    ]
+  },
+  {
+    "id": "maple-leaf-rag",
+    "file": "maple-leaf-rag.mid",
+    "title": "Maple Leaf Rag",
+    "composer": "Scott Joplin",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=23",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Chris Sawer)",
+    "edition": "Reproduction of original edition (1899)",
+    "mutopiaId": "Mutopia-2011/11/13-23",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/JoplinS/maple/maple.ly",
+    "difficulty": 5,
+    "tags": [
+      "ragtime"
+    ]
+  },
+  {
+    "id": "traumerei",
+    "file": "traumerei.mid",
+    "title": "Träumerei, Op. 15 No. 7",
+    "composer": "Robert Schumann",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Ying-Chun Liu)",
+    "edition": "Leichte Stucke, 1900",
+    "mutopiaId": "Mutopia-2005/12/27-504",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07.ly",
+    "difficulty": 4,
+    "tags": [
+      "classical",
+      "romantic"
+    ]
+  },
+  {
+    "id": "rondo-alla-turca",
+    "file": "rondo-alla-turca.mid",
+    "title": "Rondo alla Turca (Sonata K. 331, 3rd movement)",
+    "composer": "Wolfgang Amadeus Mozart",
+    "arranger": null,
+    "sourceURL": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108",
+    "licence": "CC0 1.0 (Mutopia Project edition, typeset by Rune Zedeler and Chris Sawer)",
+    "edition": "IMSLP",
+    "mutopiaId": "Mutopia-2015/08/13-108",
+    "lilypondSource": "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/MozartWA/KV331/KV331_3_RondoAllaTurca/KV331_3_RondoAllaTurca-lys/KV331_3_RondoAllaTurca.ly",
+    "difficulty": 5,
+    "tags": [
+      "classical"
+    ]
+  }
+]
