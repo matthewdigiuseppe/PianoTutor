@@ -157,9 +157,9 @@ def build(piece):
                          f"<time><beats>{beats}</beats><beat-type>{beat_type}</beat-type></time><staves>2</staves>"
                          "<clef number=\"1\"><sign>G</sign><line>2</line></clef>"
                          "<clef number=\"2\"><sign>F</sign><line>4</line></clef></attributes>")
-            lines.append("      <direction placement=\"above\"><direction-type><metronome><beat-unit>quarter</beat-unit>"
-                         f"<per-minute>{piece['tempo']}</per-minute></metronome></direction-type>"
-                         f"<staff>1</staff><sound tempo=\"{piece['tempo']}\"/></direction>")
+            # Tempo as a playback instruction only. (A printed metronome mark needs a glyph that
+            # Verovio's text font lacks; the app shows the tempo in its own controls.)
+            lines.append(f"      <sound tempo=\"{piece['tempo']}\"/>")
         right_xml, right_len = hand_xml(right, 1, 1, piece["fifths"], ties[1])
         left_xml, left_len = hand_xml(left, 2, 2, piece["fifths"], ties[2])
         if right_len != left_len:

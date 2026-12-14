@@ -68,8 +68,8 @@ gives you nothing to test in milestones 2 to 5. Proposal:
 
 1. Confirm the milestone reorder above.
 2. Piano sound. Playback currently uses the sampler's built-in tone, which is a plain beep. A real
-   piano needs a sound font. Candidate: FreePats "Upright Piano KW" (CC0, about 25 MB). Say yes and
-   I will add it.
+   piano needs a sound font. Candidate from memory, not yet checked: FreePats "Upright Piano KW" (CC0).
+   Say yes and I will verify its licence and size, then add it.
 3. Pop songs cost money to get legally in an importable format; see `docs/SONGS.md`.
 4. The originals are MIDI only, so they have falling notes but no sheet music. MusicXML versions
    exist on MuseScore (free account); links in `docs/SONGS.md`.
