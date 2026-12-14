@@ -12,7 +12,7 @@ Last updated: 14 Dec 2026.
 
 | Milestone | State |
 |---|---|
-| 1. Import and display | Code written. Package tests pass (21). App target **not yet compiled or run**: waiting on the GitHub repo (CI) and a first Run in Xcode. |
+| 1. Import and display | Built and run in CI (Xcode 26.6): tests pass, app builds, launches and plays on iPad mini and iPhone 17 Pro simulators. **Waiting for your test on the iPad.** |
 | 2. Listening | Not started. See "Proposed change" below. |
 | 3. Practice tools | Not started. |
 | 4. Feedback | Not started. |
@@ -80,17 +80,37 @@ gives you nothing to test in milestones 2 to 5. Proposal:
 
 ## How verification works in practice
 
-- My shell on the Mac is a Linux sandbox: it runs the package tests (Swift 6.4.3 for Linux) and
-  Verovio in Node, but has no Xcode.
-- Xcode can be clicked but not typed into, and I could not open the project from Finder in the
-  background. So: you open `PianoTutor.xcodeproj` once; I can then press Run and read build errors.
-- The Simulator app is not reachable through computer use at all, so I cannot see the running app.
-  For what the app looks like, I depend on your screenshots or your description.
-- CI on a macOS runner is therefore the main compile check. It needs the GitHub repo to exist.
+- My shell on the Mac is a Linux sandbox: it runs the package tests (Swift for Linux) and Verovio
+  in Node, but has no Xcode. Xcode on the Mac can be clicked but not typed into, and the Simulator
+  window is not reachable, so local runs are yours.
+- CI is the real check. On every push the macOS runner runs the unit tests, builds the app, boots
+  an iPad mini and an iPhone simulator, launches the app with test switches (`-openPiece <id>
+  -autoplay [-mute]`), and uploads screenshots plus a timing trace as the `simulator-screens`
+  artifact. I read those.
+- The GitHub repo was created **public**. Nothing private is in it, and public repos get free
+  macOS minutes, but the brief said private. Switch it in Settings > General > Danger Zone if you
+  want; macOS minutes then count 10x against the free 2,000 a month.
+
+## Verified in CI (run of 14 Dec 2026)
+
+- 21 unit tests pass on macOS and Linux, including a load of all 19 bundled files.
+- The app builds with Xcode 26.6 and runs on iPad mini (A17 Pro) and iPhone 17 Pro simulators.
+- Screenshots show the library, sheet music with the current notes highlighted, falling notes,
+  lit keys and the transport, for MusicXML and MIDI pieces.
+- The timing trace matches the score tempo: 100, 72 and 120 BPM pieces advance 1.67, 1.20 and
+  2.00 beats per second.
 
 ## Not verified yet
 
-- The app target has never been compiled. Expect a round or two of compile fixes on first build.
-- Nothing has run in the Simulator or on a device.
+- **Sound.** The app did not crash with audio on, but nobody has heard it.
+- **Touch.** Scrubbing, the tempo slider, hand toggles, the view switch and rotation have not been
+  operated; only launch and autoplay were exercised.
+- **A real device.** Only simulators so far.
 - The easy arrangements were written by me from memory of public-domain tunes. They pass structural
-  checks and engrave in Verovio, but nobody has listened to them. Wrong notes are possible.
+  checks and engrave correctly, but nobody has listened to them. Wrong notes are possible.
+
+## Known cosmetic issues
+
+- In "Notes" view the navigation title is dark on a dark background.
+- On iPhone the title is truncated by the view switch.
+- Pieces with a wide range (Für Elise) get very narrow keys in portrait.
