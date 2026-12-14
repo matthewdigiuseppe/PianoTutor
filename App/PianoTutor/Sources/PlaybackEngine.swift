@@ -16,8 +16,24 @@ final class PlaybackEngine {
     private(set) var isPlaying = false
     /// 1.0 is the tempo written in the score.
     var tempoScale: Double = 1.0
-    var soundRight = true
-    var soundLeft = true
+    var handMode: HandMode = .both
+    /// Goes up by one each time playback reaches the end of the piece.
+    private(set) var finishedCount = 0
+
+    enum HandMode: String, CaseIterable {
+        case both, right, left
+
+        /// The hand that is switched off, if any.
+        var quietHand: Hand? {
+            switch self {
+            case .both: return nil
+            case .right: return .left
+            case .left: return .right
+            }
+        }
+    }
+
+    static let speedSteps: [Double] = [0.4, 0.5, 0.6, 0.75, 0.9, 1.0, 1.15, 1.3]
 
     @ObservationIgnored private let synth = PianoSynth()
     @ObservationIgnored private let tempoMap: TempoMap
@@ -49,6 +65,30 @@ final class PlaybackEngine {
         let bars = score.bars
         guard !bars.isEmpty else { return "" }
         return bars[min(currentBarIndex, bars.count - 1)].number
+    }
+
+    private var speedIndex: Int {
+        var best = 0
+        for (index, step) in Self.speedSteps.enumerated()
+        where abs(step - tempoScale) < abs(Self.speedSteps[best] - tempoScale) {
+            best = index
+        }
+        return best
+    }
+
+    var canGoSlower: Bool { speedIndex > 0 }
+    var canGoFaster: Bool { speedIndex < Self.speedSteps.count - 1 }
+
+    func slower() {
+        tempoScale = Self.speedSteps[max(speedIndex - 1, 0)]
+    }
+
+    func faster() {
+        tempoScale = Self.speedSteps[min(speedIndex + 1, Self.speedSteps.count - 1)]
+    }
+
+    var speedLabel: String {
+        abs(tempoScale - 1) < 0.001 ? "Normal speed" : "\(Int((tempoScale * 100).rounded()))% speed"
     }
 
     func togglePlay() {
@@ -106,7 +146,7 @@ final class PlaybackEngine {
         while nextIndex < notes.count, notes[nextIndex].onset <= newBeat {
             let note = notes[nextIndex]
             nextIndex += 1
-            guard note.hand == .right ? soundRight : soundLeft else { continue }
+            guard note.hand != handMode.quietHand else { continue }
             if sounding[note.pitch] != nil { synth.noteOff(note.pitch) }
             synth.noteOn(note.pitch, velocity: note.velocity)
             sounding[note.pitch] = note.end
@@ -121,6 +161,7 @@ final class PlaybackEngine {
         if newBeat >= endBeat + 1 {
             pause()
             beat = endBeat
+            finishedCount += 1
         }
     }
 }

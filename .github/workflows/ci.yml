@@ -63,14 +63,18 @@ jobs:
               local name=$1 seconds=$2; shift 2
               xcrun simctl terminate "$device" com.digiuseppe.PianoTutor 2>/dev/null || true
               xcrun simctl launch --stdout="$OUT/$name.log" --stderr="$OUT/$name.err.log" "$device" com.digiuseppe.PianoTutor "$@"
+              echo "$(date +%T) launched $name"
               sleep "$seconds"
               xcrun simctl io "$device" screenshot "$OUT/$name.png"
+              echo "$(date +%T) captured $name"
             }
-            run "$2-1-library" 8
-            run "$2-2-greensleeves-playing" 14 -openPiece greensleeves-easy -autoplay
+            run "$2-1-finish-card" 24 -themeID pastel -openPiece we-wish-you-a-merry-christmas-easy -autoplay -mute
+            run "$2-2-library-pastel" 6 -themeID pastel
+            run "$2-3-library-bold" 6 -themeID bold
+            run "$2-4-player-pastel" 14 -themeID pastel -openPiece greensleeves-easy -autoplay
+            run "$2-5-player-bold" 12 -themeID bold -openPiece jingle-bells-easy -autoplay -mute
             if [ "$2" = ipad ]; then
-              run "$2-3-fur-elise-midi-muted" 12 -openPiece fur-elise -autoplay -mute
-              run "$2-4-jingle-bells-sheet" 12 -openPiece jingle-bells-easy -autoplay -mute
+              run "$2-6-player-classic-midi" 10 -themeID classic -openPiece fur-elise -autoplay -mute
             fi
             xcrun simctl shutdown "$device" || true
           }

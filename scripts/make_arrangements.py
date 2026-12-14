@@ -200,7 +200,7 @@ GREEN_END = ["C5:q. B4:e A4", "G#4:q. F#4:e G#4", "A4:h.~"]
 
 PIECES = [
     {
-        "id": "ode-to-joy-easy", "title": "Ode to Joy (easy)", "composer": "Ludwig van Beethoven",
+        "id": "ode-to-joy-easy", "emoji": "🎉", "title": "Ode to Joy (easy)", "composer": "Ludwig van Beethoven",
         "fifths": 0, "time": (4, 4), "tempo": 100, "difficulty": 1, "tags": ["classical", "beginner"],
         "bars": bars(
             ODE_A + ["E4:q. D4:e D4:h"] + ODE_A + ["D4:q. C4:e C4:h"]
@@ -211,7 +211,7 @@ PIECES = [
              "C3:w", "G3:w", "C3:w", "G3:h C3:h"]),
     },
     {
-        "id": "jingle-bells-easy", "title": "Jingle Bells (easy)", "composer": "James Lord Pierpont",
+        "id": "jingle-bells-easy", "emoji": "🔔", "title": "Jingle Bells (easy)", "composer": "James Lord Pierpont",
         "fifths": 0, "time": (4, 4), "tempo": 120, "difficulty": 1, "tags": ["christmas", "beginner"],
         "bars": bars(
             JINGLE_A + ["E4:w", "F4 F4 F4:q. F4:e", "F4 E4 E4 E4:e E4:e", "E4 D4 D4 E4", "D4:h G4:h"]
@@ -220,7 +220,7 @@ PIECES = [
              "C3:w", "C3:w", "C3:w", "C3:w", "F3:w", "C3:w", "G3:w", "C3:w"]),
     },
     {
-        "id": "silent-night-easy", "title": "Silent Night (easy)", "composer": "Franz Xaver Gruber",
+        "id": "silent-night-easy", "emoji": "🌙", "title": "Silent Night (easy)", "composer": "Franz Xaver Gruber",
         "fifths": 0, "time": (3, 4), "tempo": 90, "difficulty": 1, "tags": ["christmas", "beginner"],
         "bars": bars(
             [SILENT_1, "E4:h.", SILENT_1, "E4:h.", "D5:h D5", "B4:h.", "C5:h C5", "G4:h.",
@@ -230,7 +230,7 @@ PIECES = [
             + ["F3:h."] * 2 + ["C3:h."] * 2 + ["G3:h."] * 2 + ["C3:h."] * 2 + ["C3:h.", "G3:h.", "C3:h.~", "C3:h."]),
     },
     {
-        "id": "joy-to-the-world-easy", "title": "Joy to the World (easy)", "composer": "Lowell Mason, after G. F. Handel",
+        "id": "joy-to-the-world-easy", "emoji": "🌍", "title": "Joy to the World (easy)", "composer": "Lowell Mason, after G. F. Handel",
         "fifths": 0, "time": (4, 4), "tempo": 100, "difficulty": 2, "tags": ["christmas", "beginner"],
         "bars": bars(
             ["C5:h B4:q. A4:e", "G4:h. F4", "E4:h D4:h", "C4:h. G4", "A4:h. A4", "B4:h. B4", "C5:h. C5",
@@ -241,7 +241,7 @@ PIECES = [
              "C3:w", "C3:w", "G3:w", "G3:w", "C3:h F3:h", "C3:w", "C3:h G3:h", "C3:w"]),
     },
     {
-        "id": "deck-the-halls-easy", "title": "Deck the Halls (easy)", "composer": "Traditional Welsh",
+        "id": "deck-the-halls-easy", "emoji": "🎄", "title": "Deck the Halls (easy)", "composer": "Traditional Welsh",
         "fifths": 0, "time": (4, 4), "tempo": 120, "difficulty": 2, "tags": ["christmas", "beginner"],
         "bars": bars(
             DECK_A + DECK_A
@@ -251,7 +251,7 @@ PIECES = [
             + ["C3:w", "C3:w", "F3:h C3:h", "G3:h C3:h"]),
     },
     {
-        "id": "we-wish-you-a-merry-christmas-easy", "title": "We Wish You a Merry Christmas (easy)",
+        "id": "we-wish-you-a-merry-christmas-easy", "emoji": "🎁", "title": "We Wish You a Merry Christmas (easy)",
         "composer": "Traditional English", "fifths": 0, "time": (3, 4), "tempo": 120, "pickup": 1,
         "difficulty": 2, "tags": ["christmas", "beginner"],
         "bars": bars(
@@ -260,7 +260,7 @@ PIECES = [
             ["r", "C3:h.", "F3:h.", "G3:h.", "G3:h.", "C3:h.", "F3:h.", "F3 G3:h", "C3:h"]),
     },
     {
-        "id": "amazing-grace-easy", "title": "Amazing Grace (easy)", "composer": "Traditional (New Britain)",
+        "id": "amazing-grace-easy", "emoji": "🕊️", "title": "Amazing Grace (easy)", "composer": "Traditional (New Britain)",
         "fifths": 1, "time": (3, 4), "tempo": 80, "pickup": 1, "difficulty": 2, "tags": ["hymn", "beginner"],
         "bars": bars(
             ["D4", "G4:h B4:e G4:e", "B4:h A4", "G4:h E4", "D4:h D4", "G4:h B4:e G4:e", "B4:h A4", "D5:h.~", "D5:h B4",
@@ -270,7 +270,7 @@ PIECES = [
              "G3:h.", "G3:h.", "C3:h.", "G3:h.", "G3:h.", "G3:h D3", "G3:h.~", "G3:h"]),
     },
     {
-        "id": "greensleeves-easy", "title": "Greensleeves (easy)", "composer": "Traditional English",
+        "id": "greensleeves-easy", "emoji": "🍃", "title": "Greensleeves (easy)", "composer": "Traditional English",
         "fifths": 0, "mode": "minor", "time": (3, 4), "tempo": 100, "pickup": 1, "difficulty": 3,
         "tags": ["traditional", "christmas"],
         "bars": bars(
@@ -298,7 +298,7 @@ def main():
             "arranger": "PianoTutor project (easy arrangement)",
             "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
             "licence": "CC0 1.0 (arrangement); tune in the public domain",
-            "difficulty": piece["difficulty"], "tags": piece["tags"],
+            "difficulty": piece["difficulty"], "tags": piece["tags"], "emoji": piece["emoji"],
         })
         print(f"wrote {filename}: {len(piece['bars'])} bars")
     path = os.path.join(OUT_DIR, "generated.json")

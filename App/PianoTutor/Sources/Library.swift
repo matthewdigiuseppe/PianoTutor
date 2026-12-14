@@ -12,6 +12,23 @@ struct Piece: Identifiable, Hashable, Decodable {
     let licence: String
     let difficulty: Int
     let tags: [String]
+    /// A small picture for the song card.
+    let emoji: String?
+
+    /// Title without the "(easy)" suffix; the card shows the level separately.
+    var displayTitle: String {
+        title.replacingOccurrences(of: " (easy)", with: "")
+    }
+
+    var difficultyLabel: String {
+        switch difficulty {
+        case ...1: return "Starter"
+        case 2: return "Easy"
+        case 3: return "Medium"
+        case 4: return "Hard"
+        default: return "Very hard"
+        }
+    }
 }
 
 /// A piece that has been read from disk and is ready to play.

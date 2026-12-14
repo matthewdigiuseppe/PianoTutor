@@ -7,7 +7,8 @@
   html, body { margin: 0; padding: 0; background: #ffffff; -webkit-text-size-adjust: 100%; }
   #status { font: 15px -apple-system, sans-serif; color: #6b6b6b; padding: 16px; }
   #pages svg { display: block; width: 100%; height: auto; }
-  g.note.playing, g.note.playing * { fill: #1f7aff; stroke: #1f7aff; }
+  :root { --highlight: #1f7aff; }
+  g.note.playing, g.note.playing * { fill: var(--highlight); stroke: var(--highlight); }
 </style>
 <!-- Verovio (LGPL-3.0), unmodified, bundled so the app needs no network. See VEROVIO-NOTICE.txt. -->
 <script src="verovio-toolkit-wasm.js"></script>
@@ -50,6 +51,11 @@ function layoutOptions() {
     pageMarginLeft: 50, pageMarginRight: 50, pageMarginTop: 40, pageMarginBottom: 40,
     svgViewBox: true
   };
+}
+
+// Called from Swift when the theme changes.
+function setHighlightColor(color) {
+  document.documentElement.style.setProperty("--highlight", color);
 }
 
 // Called from Swift with the MusicXML text.

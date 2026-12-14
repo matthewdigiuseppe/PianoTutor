@@ -13,7 +13,8 @@
     "difficulty": 4,
     "tags": [
       "classical"
-    ]
+    ],
+    "emoji": "💌"
   },
   {
     "id": "bach-prelude-in-c-bwv846",
@@ -30,7 +31,8 @@
     "tags": [
       "classical",
       "baroque"
-    ]
+    ],
+    "emoji": "🌊"
   },
   {
     "id": "minuet-in-g-bwv-anh-114",
@@ -47,7 +49,8 @@
     "tags": [
       "classical",
       "baroque"
-    ]
+    ],
+    "emoji": "💃"
   },
   {
     "id": "chopin-prelude-op28-no4",
@@ -64,7 +67,8 @@
     "tags": [
       "classical",
       "romantic"
-    ]
+    ],
+    "emoji": "🌧️"
   },
   {
     "id": "clair-de-lune",
@@ -80,7 +84,8 @@
     "difficulty": 5,
     "tags": [
       "classical"
-    ]
+    ],
+    "emoji": "🌕"
   },
   {
     "id": "debussy-arabesque-no1",
@@ -96,7 +101,8 @@
     "difficulty": 5,
     "tags": [
       "classical"
-    ]
+    ],
+    "emoji": "🌸"
   },
   {
     "id": "gymnopedie-no1",
@@ -112,7 +118,8 @@
     "difficulty": 3,
     "tags": [
       "classical"
-    ]
+    ],
+    "emoji": "☁️"
   },
   {
     "id": "the-entertainer",
@@ -128,7 +135,8 @@
     "difficulty": 4,
     "tags": [
       "ragtime"
-    ]
+    ],
+    "emoji": "🎩"
   },
   {
     "id": "maple-leaf-rag",
@@ -144,7 +152,8 @@
     "difficulty": 5,
     "tags": [
       "ragtime"
-    ]
+    ],
+    "emoji": "🍁"
   },
   {
     "id": "traumerei",
@@ -161,7 +170,8 @@
     "tags": [
       "classical",
       "romantic"
-    ]
+    ],
+    "emoji": "💭"
   },
   {
     "id": "rondo-alla-turca",
@@ -177,6 +187,7 @@
     "difficulty": 5,
     "tags": [
       "classical"
-    ]
+    ],
+    "emoji": "🥁"
   }
 ]

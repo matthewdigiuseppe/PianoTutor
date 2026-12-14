@@ -7,6 +7,8 @@ struct SheetMusicView: UIViewRepresentable {
     let musicXML: String
     /// Playhead in quarter-note beats.
     let beat: Double
+    /// CSS colour for the notes being played.
+    var highlightHex: String = "#1F7AFF"
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
@@ -29,7 +31,7 @@ struct SheetMusicView: UIViewRepresentable {
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
-        context.coordinator.update(musicXML: musicXML, beat: beat)
+        context.coordinator.update(musicXML: musicXML, beat: beat, highlightHex: highlightHex)
     }
 
     static func dismantleUIView(_ webView: WKWebView, coordinator: Coordinator) {
@@ -42,9 +44,13 @@ struct SheetMusicView: UIViewRepresentable {
         private var wantedXML: String?
         private var sentXML: String?
         private var sentBeat = -Double.infinity
+        private var wantedHighlight = ""
+        private var sentHighlight = ""
 
-        func update(musicXML: String, beat: Double) {
+        func update(musicXML: String, beat: Double, highlightHex: String) {
             wantedXML = musicXML
+            wantedHighlight = highlightHex
+            sendHighlightIfNeeded()
             sendScoreIfNeeded()
             guard isReady, sentXML != nil, abs(beat - sentBeat) >= 0.04 else { return }
             sentBeat = beat
@@ -54,7 +60,15 @@ struct SheetMusicView: UIViewRepresentable {
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.name == "sheet", (message.body as? String) == "ready" else { return }
             isReady = true
+            sendHighlightIfNeeded()
             sendScoreIfNeeded()
+        }
+
+        private func sendHighlightIfNeeded() {
+            guard isReady, wantedHighlight != sentHighlight, let webView else { return }
+            sentHighlight = wantedHighlight
+            webView.callAsyncJavaScript("setHighlightColor(color);", arguments: ["color": wantedHighlight],
+                                        in: nil, in: .page, completionHandler: nil)
         }
 
         private func sendScoreIfNeeded() {

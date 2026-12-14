@@ -11,7 +11,8 @@
     "tags": [
       "classical",
       "beginner"
-    ]
+    ],
+    "emoji": "🎉"
   },
   {
     "id": "jingle-bells-easy",
@@ -25,7 +26,8 @@
     "tags": [
       "christmas",
       "beginner"
-    ]
+    ],
+    "emoji": "🔔"
   },
   {
     "id": "silent-night-easy",
@@ -39,7 +41,8 @@
     "tags": [
       "christmas",
       "beginner"
-    ]
+    ],
+    "emoji": "🌙"
   },
   {
     "id": "joy-to-the-world-easy",
@@ -53,7 +56,8 @@
     "tags": [
       "christmas",
       "beginner"
-    ]
+    ],
+    "emoji": "🌍"
   },
   {
     "id": "deck-the-halls-easy",
@@ -67,7 +71,8 @@
     "tags": [
       "christmas",
       "beginner"
-    ]
+    ],
+    "emoji": "🎄"
   },
   {
     "id": "we-wish-you-a-merry-christmas-easy",
@@ -81,7 +86,8 @@
     "tags": [
       "christmas",
       "beginner"
-    ]
+    ],
+    "emoji": "🎁"
   },
   {
     "id": "amazing-grace-easy",
@@ -95,7 +101,8 @@
     "tags": [
       "hymn",
       "beginner"
-    ]
+    ],
+    "emoji": "🕊️"
   },
   {
     "id": "greensleeves-easy",
@@ -109,6 +116,7 @@
     "tags": [
       "traditional",
       "christmas"
-    ]
+    ],
+    "emoji": "🍃"
   }
 ]
