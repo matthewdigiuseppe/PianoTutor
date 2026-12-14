@@ -14,7 +14,12 @@ final class PianoSynth {
     }
 
     func start() {
-        guard !engine.isRunning else { return }
+        guard !engine.isRunning, !LaunchOptions.mute else { return }
+        let output = engine.outputNode.outputFormat(forBus: 0)
+        guard output.sampleRate > 0, output.channelCount > 0 else {
+            print("PianoTutor: no audio output available; playing silently")
+            return
+        }
         do {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .default)

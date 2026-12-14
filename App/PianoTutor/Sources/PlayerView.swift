@@ -56,6 +56,11 @@ struct PlayerView: View {
                 .frame(width: 190)
             }
         }
+        .onAppear {
+            if LaunchOptions.autoplay && !engine.isPlaying {
+                engine.play()
+            }
+        }
         .onDisappear {
             engine.pause()
         }

@@ -3,9 +3,10 @@ import PianoCore
 
 struct LibraryView: View {
     @State private var pieces = Library.bundledPieces()
+    @State private var path: [Piece] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List(pieces) { piece in
                 NavigationLink(value: piece) {
                     PieceRow(piece: piece)
@@ -14,6 +15,13 @@ struct LibraryView: View {
             .navigationTitle("PianoTutor")
             .navigationDestination(for: Piece.self) { piece in
                 PieceLoaderView(piece: piece)
+            }
+            .onAppear {
+                // Test hook: `-openPiece <id>` on the command line jumps straight to a piece.
+                if path.isEmpty, let id = LaunchOptions.openPieceID,
+                   let piece = pieces.first(where: { $0.id == id }) {
+                    path = [piece]
+                }
             }
             .overlay {
                 if pieces.isEmpty {

@@ -26,6 +26,7 @@ jobs:
       - name: Build app for the iOS Simulator
         run: |
           set -o pipefail
+          mkdir -p build
           xcodebuild build \
             -project PianoTutor.xcodeproj \
             -scheme PianoTutor \
@@ -33,7 +34,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
-            | tee build/xcodebuild.log | grep -E "error|warning: unre|BUILD|Compiling|Linking|CopySwiftLibs|CpResource" || true
+            | tee build/xcodebuild.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" build/xcodebuild.log
 
       - name: Check bundled resources
@@ -43,6 +44,44 @@ jobs:
           test -f "$APP/Web/sheet.html"
           test -f "$APP/Web/verovio-toolkit-wasm.js"
           test -f "$APP/Scores/generated.json"
+
+      - name: Run in the Simulator and take screenshots
+        run: |
+          set -euo pipefail
+          APP="$PWD/build/DerivedData/Build/Products/Debug-iphonesimulator/PianoTutor.app"
+          OUT="$PWD/build/screens"
+          mkdir -p "$OUT"
+          shoot() { # device-name-pattern, file-prefix
+            local device
+            device=$(xcrun simctl list devices available | grep "$1" | head -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}" || true)
+            if [ -z "$device" ]; then echo "no simulator matching $1"; return 0; fi
+            echo "Using $(xcrun simctl list devices available | grep "$device")"
+            xcrun simctl boot "$device" || true
+            xcrun simctl bootstatus "$device" -b
+            xcrun simctl install "$device" "$APP"
+            run() { # name, seconds, launch arguments...
+              local name=$1 seconds=$2; shift 2
+              xcrun simctl terminate "$device" com.digiuseppe.PianoTutor 2>/dev/null || true
+              xcrun simctl launch --stdout="$OUT/$name.log" --stderr="$OUT/$name.err.log" "$device" com.digiuseppe.PianoTutor "$@"
+              sleep "$seconds"
+              xcrun simctl io "$device" screenshot "$OUT/$name.png"
+            }
+            run "$2-1-library" 8
+            run "$2-2-greensleeves-playing" 14 -openPiece greensleeves-easy -autoplay
+            run "$2-3-fur-elise-midi-muted" 10 -openPiece fur-elise -autoplay -mute
+            xcrun simctl shutdown "$device" || true
+          }
+          shoot "iPad mini" ipad
+          shoot "iPhone 1[6-9] Pro (" iphone
+          ls -la "$OUT"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-screens
+          path: build/screens
+          if-no-files-found: warn
 
       - name: Upload build log
         if: failure()
