@@ -1,0 +1,8 @@
+verovio-toolkit-wasm.js in this folder is Verovio 6.4.1, the music engraving library by the
+RISM Digital Center (https://www.verovio.org, https://github.com/rism-digital/verovio).
+
+It is included unmodified, exactly as published in the npm package "verovio" version 6.4.1,
+and is licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0-only):
+https://www.gnu.org/licenses/lgpl-3.0.html
+
+To replace it with another build, swap this one file; the app loads it at run time from sheet.html.

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; -webkit-text-size-adjust: 100%; }
+  #status { font: 15px -apple-system, sans-serif; color: #6b6b6b; padding: 16px; }
+  #pages svg { display: block; width: 100%; height: auto; }
+  g.note.playing, g.note.playing * { fill: #1f7aff; stroke: #1f7aff; }
+</style>
+<!-- Verovio (LGPL-3.0), unmodified, bundled so the app needs no network. See VEROVIO-NOTICE.txt. -->
+<script src="verovio-toolkit-wasm.js"></script>
+</head>
+<body>
+<div id="status">Loading notation…</div>
+<div id="pages"></div>
+<script>
+"use strict";
+var toolkit = null;
+var pendingXML = null;
+var hasScore = false;
+var timemap = [];
+var timeIndex = 0;
+var lastBeat = -1;
+var layoutWidth = 0;
+var playing = {};
+
+function post(message) {
+  try { window.webkit.messageHandlers.sheet.postMessage(message); } catch (e) { /* not inside the app */ }
+}
+
+function setStatus(text) {
+  var el = document.getElementById("status");
+  el.textContent = text || "";
+  el.style.display = text ? "block" : "none";
+}
+
+function layoutOptions() {
+  var width = Math.max(300, document.documentElement.clientWidth);
+  var scale = width < 500 ? 30 : 38;
+  layoutWidth = width;
+  return {
+    pageWidth: Math.round(width * 100 / scale),
+    scale: scale,
+    adjustPageHeight: true,
+    breaks: "auto",
+    header: "none",
+    footer: "none",
+    pageMarginLeft: 50, pageMarginRight: 50, pageMarginTop: 40, pageMarginBottom: 40,
+    svgViewBox: true
+  };
+}
+
+// Called from Swift with the MusicXML text.
+function loadScore(xml) {
+  if (!toolkit) { pendingXML = xml; return "pending"; }
+  toolkit.setOptions(layoutOptions());
+  if (!toolkit.loadData(xml)) {
+    hasScore = false;
+    document.getElementById("pages").innerHTML = "";
+    setStatus("This score could not be engraved.");
+    return "failed";
+  }
+  hasScore = true;
+  render();
+  return "ok";
+}
+
+function render() {
+  var html = "";
+  var count = toolkit.getPageCount();
+  for (var page = 1; page <= count; page++) { html += toolkit.renderToSVG(page); }
+  document.getElementById("pages").innerHTML = html;
+  timemap = toolkit.renderToTimemap({}).filter(function (e) { return e.on || e.off; });
+  timeIndex = 0;
+  playing = {};
+  setStatus("");
+  var beat = lastBeat;
+  lastBeat = -1;
+  if (beat > 0) { setBeat(beat); }
+}
+
+function clearPlaying() {
+  Object.keys(playing).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.classList.remove("playing"); }
+  });
+  playing = {};
+}
+
+// Called from Swift with the playhead in quarter-note beats (negative during the lead-in).
+function setBeat(beat) {
+  if (!hasScore) { return; }
+  if (beat < lastBeat) { clearPlaying(); timeIndex = 0; }
+  lastBeat = beat;
+  var newest = null;
+  while (timeIndex < timemap.length && timemap[timeIndex].qstamp <= beat) {
+    var entry = timemap[timeIndex];
+    (entry.off || []).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.classList.remove("playing"); }
+      delete playing[id];
+    });
+    (entry.on || []).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.classList.add("playing"); newest = el; }
+      playing[id] = true;
+    });
+    timeIndex++;
+  }
+  if (beat <= 0 && timeIndex === 0) { window.scrollTo(0, 0); }
+  if (newest) { keepVisible(newest); }
+}
+
+function keepVisible(el) {
+  var system = el.closest ? (el.closest("g.system") || el) : el;
+  var rect = system.getBoundingClientRect();
+  var viewHeight = window.innerHeight;
+  if (rect.top < 0 || rect.bottom > viewHeight) {
+    window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 8), behavior: "smooth" });
+  }
+}
+
+var resizeTimer = null;
+window.addEventListener("resize", function () {
+  if (!hasScore) { return; }
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function () {
+    if (Math.abs(document.documentElement.clientWidth - layoutWidth) < 8) { return; }
+    toolkit.setOptions(layoutOptions());
+    toolkit.redoLayout();
+    render();
+  }, 200);
+});
+
+verovio.module.onRuntimeInitialized = function () {
+  toolkit = new verovio.toolkit();
+  post("ready");
+  if (pendingXML !== null) {
+    var xml = pendingXML;
+    pendingXML = null;
+    loadScore(xml);
+  } else {
+    setStatus("");
+  }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+node_modules/
+Inbox/*
+!Inbox/README.md

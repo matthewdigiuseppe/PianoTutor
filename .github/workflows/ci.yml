@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Unit tests (PianoCore)
+        run: swift test --package-path Packages/PianoCore
+
+      - name: Build app for the iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project PianoTutor.xcodeproj \
+            -scheme PianoTutor \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build/xcodebuild.log | grep -E "error|warning: unre|BUILD|Compiling|Linking|CopySwiftLibs|CpResource" || true
+          grep -q "BUILD SUCCEEDED" build/xcodebuild.log
+
+      - name: Check bundled resources
+        run: |
+          APP=build/DerivedData/Build/Products/Debug-iphonesimulator/PianoTutor.app
+          ls "$APP"
+          test -f "$APP/Web/sheet.html"
+          test -f "$APP/Web/verovio-toolkit-wasm.js"
+          test -f "$APP/Scores/generated.json"
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: build/xcodebuild.log

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ode-to-joy-easy",
+    "file": "ode-to-joy-easy.musicxml",
+    "title": "Ode to Joy (easy)",
+    "composer": "Ludwig van Beethoven",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 1,
+    "tags": [
+      "classical",
+      "beginner"
+    ]
+  },
+  {
+    "id": "jingle-bells-easy",
+    "file": "jingle-bells-easy.musicxml",
+    "title": "Jingle Bells (easy)",
+    "composer": "James Lord Pierpont",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 1,
+    "tags": [
+      "christmas",
+      "beginner"
+    ]
+  },
+  {
+    "id": "silent-night-easy",
+    "file": "silent-night-easy.musicxml",
+    "title": "Silent Night (easy)",
+    "composer": "Franz Xaver Gruber",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 1,
+    "tags": [
+      "christmas",
+      "beginner"
+    ]
+  },
+  {
+    "id": "joy-to-the-world-easy",
+    "file": "joy-to-the-world-easy.musicxml",
+    "title": "Joy to the World (easy)",
+    "composer": "Lowell Mason, after G. F. Handel",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 2,
+    "tags": [
+      "christmas",
+      "beginner"
+    ]
+  },
+  {
+    "id": "deck-the-halls-easy",
+    "file": "deck-the-halls-easy.musicxml",
+    "title": "Deck the Halls (easy)",
+    "composer": "Traditional Welsh",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 2,
+    "tags": [
+      "christmas",
+      "beginner"
+    ]
+  },
+  {
+    "id": "we-wish-you-a-merry-christmas-easy",
+    "file": "we-wish-you-a-merry-christmas-easy.musicxml",
+    "title": "We Wish You a Merry Christmas (easy)",
+    "composer": "Traditional English",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 2,
+    "tags": [
+      "christmas",
+      "beginner"
+    ]
+  },
+  {
+    "id": "amazing-grace-easy",
+    "file": "amazing-grace-easy.musicxml",
+    "title": "Amazing Grace (easy)",
+    "composer": "Traditional (New Britain)",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 2,
+    "tags": [
+      "hymn",
+      "beginner"
+    ]
+  },
+  {
+    "id": "greensleeves-easy",
+    "file": "greensleeves-easy.musicxml",
+    "title": "Greensleeves (easy)",
+    "composer": "Traditional English",
+    "arranger": "PianoTutor project (easy arrangement)",
+    "sourceURL": "scripts/make_arrangements.py (generated in this repository)",
+    "licence": "CC0 1.0 (arrangement); tune in the public domain",
+    "difficulty": 3,
+    "tags": [
+      "traditional",
+      "christmas"
+    ]
+  }
+]
