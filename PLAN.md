@@ -1,10 +1,11 @@
 # PianoTutor plan
 
 Personal piano-learning app for iPad mini and iPhone. Not for the App Store.
-Last updated: 14 Dec 2026.
+Last updated: 14 Dec 2026 (after the redesign).
 
 ## Who it is for
 
+- Two users: a 12-year-old and her dad. The design is aimed at her; a plain look stays available.
 - Acoustic piano, no MIDI. Level: beginner who reads a little.
 - Wants Christmas songs and pop (Olivia Rodrigo).
 
@@ -27,6 +28,26 @@ Last updated: 14 Dec 2026.
   keyboard, play/pause, scrub, tempo 25–150 %, per-hand sound on/off.
 - 19 bundled pieces (8 easy arrangements as MusicXML, 11 originals as MIDI).
 - GitHub Actions workflow: package tests + simulator build on a macOS runner.
+
+## Design (added 14 Dec 2026)
+
+Brief: nicer for a 12-year-old, small friendly touches rather than a kids' app.
+
+- **Three looks**, switched from the palette button in the library and remembered on the device:
+  Soft pastel (default), Bright and bold, Classic. All colours live in `Theme.swift`.
+- **Library**: song cards with a picture (an emoji from the manifest), grouped as Christmas songs,
+  Easy to start, A bit harder, For later. Levels are words (Starter, Easy, Medium, Hard, Very hard).
+  Short titles on cards; full title, licence and source are on the "About this music" sheet (the
+  info button on the practice screen).
+- **Controls**: one big play button, Slower and Faster buttons in fixed steps (40 % to 130 %)
+  instead of a tempo slider, and a Both hands / Right hand / Left hand switch. The hand that is
+  switched off is silent and drawn faintly.
+- **Small touches**: a card with a star when the piece reaches the end, and a star on that song in
+  the library. For now the star only means "played through to the end"; once listening exists it
+  should mean she played it.
+- **App icon**: drawn by `scripts/make_icon.py`.
+- **Name**: still PianoTutor. Changing it is one build setting (`INFOPLIST_KEY_CFBundleDisplayName`)
+  plus the title in `LibraryView.swift`.
 
 ## Decisions
 
@@ -96,21 +117,21 @@ gives you nothing to test in milestones 2 to 5. Proposal:
 - 21 unit tests pass on macOS and Linux, including a load of all 19 bundled files.
 - The app builds with Xcode 26.6 and runs on iPad mini (A17 Pro) and iPhone 17 Pro simulators.
 - Screenshots show the library, sheet music with the current notes highlighted, falling notes,
-  lit keys and the transport, for MusicXML and MIDI pieces.
+  lit keys and the controls, for MusicXML and MIDI pieces, in all three looks, plus the finish card
+  and the star it leaves in the library.
 - The timing trace matches the score tempo: 100, 72 and 120 BPM pieces advance 1.67, 1.20 and
   2.00 beats per second.
 
 ## Not verified yet
 
 - **Sound.** The app did not crash with audio on, but nobody has heard it.
-- **Touch.** Scrubbing, the tempo slider, hand toggles, the view switch and rotation have not been
-  operated; only launch and autoplay were exercised.
+- **Touch.** Scrubbing, Slower and Faster, the hand switch, the look menu, the view switch and
+  rotation have not been operated; only launch and autoplay were exercised.
 - **A real device.** Only simulators so far.
 - The easy arrangements were written by me from memory of public-domain tunes. They pass structural
   checks and engrave correctly, but nobody has listened to them. Wrong notes are possible.
 
 ## Known cosmetic issues
 
-- In "Notes" view the navigation title is dark on a dark background.
-- On iPhone the title is truncated by the view switch.
+- On iPhone the song title is pushed out of the navigation bar by the view switch.
 - Pieces with a wide range (Für Elise) get very narrow keys in portrait.

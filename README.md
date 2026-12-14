@@ -12,7 +12,7 @@ Packages/PianoCore/     Swift package: music model, MusicXML and MIDI importers,
 App/PianoTutor/Sources/ SwiftUI app
 App/PianoTutor/Web/     sheet.html + Verovio (LGPL-3.0) for engraving
 App/PianoTutor/Scores/  bundled pieces, generated.json and external.json (title, source, licence)
-scripts/                make_arrangements.py writes the easy arrangements
+scripts/                make_arrangements.py writes the easy arrangements; make_icon.py draws the icon
 docs/SONGS.md           links for pieces you download yourself
 ```
 

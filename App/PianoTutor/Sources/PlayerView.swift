@@ -276,7 +276,7 @@ private struct PieceInfoView: View {
     var body: some View {
         NavigationStack {
             List {
-                LabeledContent("Title", value: piece.displayTitle)
+                LabeledContent("Title", value: piece.title)
                 LabeledContent("Composer", value: piece.composer)
                 if let arranger = piece.arranger {
                     LabeledContent("Arranged by", value: arranger)

@@ -15,9 +15,13 @@ struct Piece: Identifiable, Hashable, Decodable {
     /// A small picture for the song card.
     let emoji: String?
 
-    /// Title without the "(easy)" suffix; the card shows the level separately.
+    /// Short title for cards and the navigation bar: no "(easy)", no catalogue number.
+    /// The full title stays in the manifest and on the "About this music" sheet.
     var displayTitle: String {
-        title.replacingOccurrences(of: " (easy)", with: "")
+        var short = title
+        if let range = short.range(of: " (") { short = String(short[..<range.lowerBound]) }
+        if let range = short.range(of: ", ") { short = String(short[..<range.lowerBound]) }
+        return short
     }
 
     var difficultyLabel: String {
