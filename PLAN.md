@@ -78,6 +78,16 @@ gives you nothing to test in milestones 2 to 5. Proposal:
 6. GitHub Actions on a private repo: macOS minutes count 10x against the free 2,000 a month, so
    about 200 macOS minutes. A run is a few minutes. No charge unless you raise the spending limit.
 
+## How verification works in practice
+
+- My shell on the Mac is a Linux sandbox: it runs the package tests (Swift 6.4.3 for Linux) and
+  Verovio in Node, but has no Xcode.
+- Xcode can be clicked but not typed into, and I could not open the project from Finder in the
+  background. So: you open `PianoTutor.xcodeproj` once; I can then press Run and read build errors.
+- The Simulator app is not reachable through computer use at all, so I cannot see the running app.
+  For what the app looks like, I depend on your screenshots or your description.
+- CI on a macOS runner is therefore the main compile check. It needs the GitHub repo to exist.
+
 ## Not verified yet
 
 - The app target has never been compiled. Expect a round or two of compile fixes on first build.
