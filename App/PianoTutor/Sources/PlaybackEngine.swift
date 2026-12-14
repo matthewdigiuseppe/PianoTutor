@@ -26,6 +26,7 @@ final class PlaybackEngine {
     @ObservationIgnored private var nextIndex = 0
     /// Sounding pitches and the beat at which each should stop.
     @ObservationIgnored private var sounding: [Int: Double] = [:]
+    @ObservationIgnored private var lastTraceTime: CFTimeInterval = 0
 
     init(score: Score) {
         self.score = score
@@ -43,6 +44,12 @@ final class PlaybackEngine {
     var scoreBPM: Double { tempoMap.bpm(atBeat: max(beat, 0)) }
     var currentBPM: Double { scoreBPM * tempoScale }
     var currentBarIndex: Int { score.barIndex(at: max(beat, 0)) }
+    /// Bar number as printed in the score (a pickup bar is 0).
+    var currentBarNumber: String {
+        let bars = score.bars
+        guard !bars.isEmpty else { return "" }
+        return bars[min(currentBarIndex, bars.count - 1)].number
+    }
 
     func togglePlay() {
         if isPlaying { pause() } else { play() }
@@ -106,6 +113,11 @@ final class PlaybackEngine {
         }
 
         beat = newBeat
+        if LaunchOptions.autoplay, now - lastTraceTime >= 1 {
+            // Timing trace for the automated simulator run.
+            lastTraceTime = now
+            print(String(format: "PianoTutor: clock=%.2f beat=%.2f bpm=%.0f", CACurrentMediaTime(), newBeat, currentBPM))
+        }
         if newBeat >= endBeat + 1 {
             pause()
             beat = endBeat

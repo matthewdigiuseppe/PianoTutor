@@ -45,6 +45,7 @@ struct PlayerView: View {
         }
         .navigationTitle(piece.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Picker("View", selection: $mode) {
@@ -134,7 +135,7 @@ private struct TransportBar: View {
                 }
                 .accessibilityLabel(engine.isPlaying ? "Pause" : "Play")
 
-                Text("Bar \(engine.currentBarIndex + 1) of \(engine.score.bars.count)")
+                Text("Bar \(engine.currentBarNumber) of \(engine.score.bars.last?.number ?? "")")
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(.secondary)
 
