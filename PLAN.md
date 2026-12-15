@@ -1,7 +1,7 @@
 # PianoTutor plan
 
 Personal piano-learning app for iPad mini and iPhone. Not for the App Store.
-Last updated: 14 Dec 2026 (after the redesign).
+Last updated: 15 Dec 2026.
 
 ## Who it is for
 
@@ -122,12 +122,20 @@ gives you nothing to test in milestones 2 to 5. Proposal:
 - The timing trace matches the score tempo: 100, 72 and 120 BPM pieces advance 1.67, 1.20 and
   2.00 beats per second.
 
+## Verified on the Mac (15 Dec 2026)
+
+Built and run from Xcode as "My Mac (Designed for iPad)", signed with the Personal Team. Operated by
+hand: opening a song, Play and Pause, Slower and Faster, the hand switch (the other hand fades),
+the Both / Notes / Sheet switch, Back, and changing the look. All worked.
+
+Xcode wrote the team id into `project.pbxproj` on the Mac. That change is local and not committed,
+because the repository is public.
+
 ## Not verified yet
 
-- **Sound.** The app did not crash with audio on, but nobody has heard it.
-- **Touch.** Scrubbing, Slower and Faster, the hand switch, the look menu, the view switch and
-  rotation have not been operated; only launch and autoplay were exercised.
-- **A real device.** Only simulators so far.
+- **Sound.** The app did not crash with audio on, but nobody has confirmed hearing it.
+- **Touch on a real iPad.** Scrubbing, rotation and finger-sized targets.
+- **A real device.** The Mac and simulators so far.
 - The easy arrangements were written by me from memory of public-domain tunes. They pass structural
   checks and engrave correctly, but nobody has listened to them. Wrong notes are possible.
 

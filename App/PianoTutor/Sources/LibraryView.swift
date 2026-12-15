@@ -75,9 +75,17 @@ struct LibraryView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
-                        Picker("Look", selection: $themeID) {
-                            ForEach(Theme.all) { theme in
-                                Text(theme.name).tag(theme.id)
+                        // Plain buttons rather than a Picker, so the looks show at once
+                        // instead of behind a "Look" submenu.
+                        ForEach(Theme.all) { option in
+                            Button {
+                                themeID = option.id
+                            } label: {
+                                if option.id == themeID {
+                                    Label(option.name, systemImage: "checkmark")
+                                } else {
+                                    Text(option.name)
+                                }
                             }
                         }
                     } label: {
