@@ -1,7 +1,7 @@
 # PianoTutor plan
 
 Personal piano-learning app for iPad mini and iPhone. Not for the App Store.
-Last updated: 15 Dec 2026.
+Last updated: 15 Dec 2026 (milestone 2).
 
 ## Who it is for
 
@@ -14,7 +14,7 @@ Last updated: 15 Dec 2026.
 | Milestone | State |
 |---|---|
 | 1. Import and display | Built and run in CI (Xcode 26.6): tests pass, app builds, launches and plays on iPad mini and iPhone 17 Pro simulators. **Waiting for your test on the iPad.** |
-| 2. Listening | Not started. See "Proposed change" below. |
+| 2. Listening (microphone) | Built 15 Dec 2026: My turn mode waits for your notes; sound check screen. Passes on synthetic audio and runs in the simulators. **Never tested with a real piano.** |
 | 3. Practice tools | Not started. |
 | 4. Feedback | Not started. |
 | 5. Library | Not started (a plain list of bundled pieces exists). |
@@ -23,7 +23,8 @@ Last updated: 15 Dec 2026.
 ### What milestone 1 contains
 
 - `Packages/PianoCore`: `Score` model (notes with pitch, onset, duration, hand, bar; bars; tempo map),
-  MusicXML importer, MIDI importer, keyboard geometry. XCTest suite, runs on Linux and macOS.
+  MusicXML importer, MIDI importer, keyboard geometry, and from milestone 2 the pitch analyser and
+  wait tracker. XCTest suite (37 tests), runs on Linux and macOS.
 - `App/PianoTutor`: library list, player screen with sheet music (top), falling notes, on-screen
   keyboard, play/pause, scrub, tempo 25–150 %, per-hand sound on/off.
 - 19 bundled pieces (8 easy arrangements as MusicXML, 11 originals as MIDI).
@@ -70,24 +71,53 @@ Brief: nicer for a 12-year-old, small friendly touches rather than a kids' app.
 6. **Deployment target iOS 17** (uses the Observation framework). Bundle id `com.digiuseppe.PianoTutor`.
 7. **Repeats are not expanded** yet in MusicXML; pieces play straight through as written.
 
-## Proposed change to the milestone order (needs your yes)
+## Milestone order (agreed 15 Dec 2026)
 
-The brief assumed a MIDI keyboard first and the microphone last. With an acoustic piano that order
-gives you nothing to test in milestones 2 to 5. Proposal:
+Microphone listening moved up to milestone 2 because the piano is acoustic. CoreMIDI input (USB and
+Bluetooth, pairing screen) moves to the end; it cannot be tested without a MIDI keyboard.
 
-- **Milestone 2 becomes microphone listening.** Not open-ended transcription: at each moment the app
-  knows which notes the score wants, so it only has to decide whether those pitches are sounding.
-  That is far more tractable than transcribing arbitrary chords, and it covers wait mode for
-  two-hand pieces. Single notes first, then expected chords.
-- CoreMIDI input (USB and Bluetooth, pairing screen) stays in the plan as a small side task, but I
-  cannot verify it without a keyboard and neither can you. It moves to the end unless you get one.
-- Risks to expect with a microphone: octave errors on low bass notes, the piano's own resonance
-  holding earlier notes, room noise. Wait mode tolerates these better than timing scores do, so
-  grading (milestone 4) should weight pitch over timing at first.
+## Milestone 2: how listening works
+
+- **My turn** (switch above the controls): the app is silent, the notes fall, and the playhead
+  stops at each note until the microphone hears it. A Skip button gets past a note it will not
+  hear. The hand switch decides which hand is expected. Keys the microphone hears get a yellow dot.
+- **Sound check** (microphone button in the library): shows which keys the app hears, with no song.
+- **The star** now means she played the song through in My turn. Listening to the app play it ends
+  with an invitation to try, and no star.
+- **Method**: not free transcription. Every 23 ms the app takes the last 93 ms of sound, finds the
+  spectral peaks, and asks of each expected key whether its overtone series is there
+  (`PitchAnalyzer`). `WaitTracker` then applies the rules: every expected note must be heard in two
+  slices in a row; a note used for one step must be struck again before it counts for the next; a
+  note is refused when a lower, unexpected note explains it better; extra notes are ignored; playing
+  up to three quarters of a beat early counts. All of this is in PianoCore, with tests.
+- Nothing is recorded or stored.
+
+### What the tests show (synthetic piano, not a real one)
+
+The test suite synthesises a piano-like sound (decaying, slightly stiff overtones, hammer noise,
+dampers, hiss) and plays it to the same code the app uses.
+
+- Single notes G2 to E6 are each identified, also with the piano 18 cents sharp or flat.
+- Six arrangements, first 24 beats, played correctly: all 119 steps followed, the playhead held
+  back about 30 ms per step.
+- 73 wrong notes (each note of the first ten beats replaced by its upper neighbour): 70 blocked.
+  The 3 that passed are the known weak spot below.
+
+### Known limits
+
+- **Octaves in both hands.** When the left hand plays C3 and the right hand C4 together, C4 has no
+  overtone that C3 does not also produce, so a wrong right-hand key can pass there.
+- **Bass.** Below about C3 neighbouring keys are closer together than the analysis resolves well,
+  and below C2 it does not try.
+- **Sustain pedal.** A re-struck note is recognised by its sound dying away and coming back. With
+  the pedal down that is weaker, so fast repeated notes may need Skip.
+- **The app's own sound.** My turn is silent on purpose; the microphone would hear the speaker.
+- **Untested in reality**: a real piano's overtones, the room, the iPad's microphone, distance and
+  background noise. The thresholds are first guesses and will need tuning from real use.
 
 ## Open questions
 
-1. Confirm the milestone reorder above.
+1. Does My turn follow a real piano? Use Sound check first and report which keys it gets wrong.
 2. Piano sound. Playback currently uses the sampler's built-in tone, which is a plain beep. A real
    piano needs a sound font. Candidate from memory, not yet checked: FreePats "Upright Piano KW" (CC0).
    Say yes and I will verify its licence and size, then add it.
