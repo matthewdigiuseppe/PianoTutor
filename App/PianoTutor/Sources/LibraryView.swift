@@ -12,6 +12,7 @@ struct LibraryView: View {
     @State private var pieces = Library.bundledPieces()
     @State private var path: [Piece] = []
     @State private var finished = PracticeLog.finishedPieces()
+    @State private var showSoundCheck = false
 
     private var theme: Theme { Theme.named(themeID) }
 
@@ -74,6 +75,14 @@ struct LibraryView: View {
             )
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSoundCheck = true
+                    } label: {
+                        Image(systemName: "mic.fill")
+                    }
+                    .accessibilityLabel("Sound check")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         // Plain buttons rather than a Picker, so the looks show at once
                         // instead of behind a "Look" submenu.
@@ -97,6 +106,9 @@ struct LibraryView: View {
             .navigationDestination(for: Piece.self) { piece in
                 PieceLoaderView(piece: piece)
             }
+            .sheet(isPresented: $showSoundCheck) {
+                SoundCheckView()
+            }
             .onAppear {
                 finished = PracticeLog.finishedPieces()
                 // Test hook: `-openPiece <id>` on the command line jumps straight to a piece.
@@ -104,6 +116,7 @@ struct LibraryView: View {
                    let piece = pieces.first(where: { $0.id == id }) {
                     path = [piece]
                 }
+                if LaunchOptions.soundCheck { showSoundCheck = true }
             }
         }
         .tint(theme.accent)

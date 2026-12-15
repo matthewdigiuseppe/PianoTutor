@@ -31,6 +31,13 @@ final class PianoSynth {
         }
     }
 
+    /// Stops the engine so the next `start()` sets the audio session up again for playback
+    /// (the microphone mode uses a different session setting).
+    func reset() {
+        allNotesOff()
+        engine.stop()
+    }
+
     func stop() {
         allNotesOff()
         engine.pause()

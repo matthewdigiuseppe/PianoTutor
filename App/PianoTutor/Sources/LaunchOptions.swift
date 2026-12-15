@@ -4,6 +4,8 @@ import Foundation
 ///   -openPiece <id>   open this piece at launch
 ///   -autoplay         start playing as soon as the player appears
 ///   -mute             never start the audio engine
+///   -myTurn           open pieces in My turn mode (microphone)
+///   -soundCheck       open the sound check sheet at launch
 enum LaunchOptions {
     private static let arguments = ProcessInfo.processInfo.arguments
 
@@ -15,4 +17,6 @@ enum LaunchOptions {
     static var openPieceID: String? { value(after: "-openPiece") }
     static var autoplay: Bool { arguments.contains("-autoplay") }
     static var mute: Bool { arguments.contains("-mute") }
+    static var myTurn: Bool { arguments.contains("-myTurn") }
+    static var soundCheck: Bool { arguments.contains("-soundCheck") }
 }

@@ -17,6 +17,17 @@ final class PlaybackEngine {
     /// 1.0 is the tempo written in the score.
     var tempoScale: Double = 1.0
     var handMode: HandMode = .both
+
+    enum PlayMode: String {
+        /// The app plays the piece.
+        case listen
+        /// The player plays; the app listens and waits at each note.
+        case myTurn
+    }
+
+    private(set) var playMode: PlayMode = .listen
+    /// True while the playhead stands still, waiting for the player's next notes.
+    private(set) var isWaiting = false
     /// Goes up by one each time playback reaches the end of the piece.
     private(set) var finishedCount = 0
 
@@ -43,12 +54,15 @@ final class PlaybackEngine {
     /// Sounding pitches and the beat at which each should stop.
     @ObservationIgnored private var sounding: [Int: Double] = [:]
     @ObservationIgnored private var lastTraceTime: CFTimeInterval = 0
+    @ObservationIgnored private var tracker: WaitTracker
+    @ObservationIgnored private var trackerHands: Set<Hand> = [.left, .right]
 
     init(score: Score) {
         self.score = score
         let lead = min(score.bars.first?.timeSignature.quarterLength ?? 4, 4)
         self.leadIn = lead
         self.tempoMap = score.tempoMap
+        self.tracker = WaitTracker(score: score)
         self.beat = -lead
     }
 
@@ -98,7 +112,7 @@ final class PlaybackEngine {
     func play() {
         guard !isPlaying else { return }
         if beat >= endBeat { seek(to: -leadIn) }
-        synth.start()
+        if playMode == .listen { synth.start() }
         isPlaying = true
         lastTimestamp = nil
         let target = DisplayLinkTarget { [weak self] link in self?.step(link) }
@@ -123,6 +137,48 @@ final class PlaybackEngine {
         beat = min(max(newBeat, -leadIn), endBeat)
         nextIndex = score.firstNoteIndex(onsetAtLeast: beat)
         lastTimestamp = nil
+        tracker.seek(to: beat)
+        if isWaiting { isWaiting = false }
+    }
+
+    // MARK: - My turn (wait mode)
+
+    func setPlayMode(_ mode: PlayMode) {
+        guard mode != playMode else { return }
+        pause()
+        playMode = mode
+        if mode == .listen { synth.reset() }
+        seek(to: max(beat, -leadIn))
+    }
+
+    private var activeHands: Set<Hand> {
+        switch handMode {
+        case .both: return [.left, .right]
+        case .right: return [.right]
+        case .left: return [.left]
+        }
+    }
+
+    /// The tracker follows the hand switch.
+    private func syncTracker() {
+        guard trackerHands != activeHands else { return }
+        trackerHands = activeHands
+        tracker = WaitTracker(score: score, hands: activeHands)
+        tracker.seek(to: beat)
+    }
+
+    /// One analysed slice of microphone sound.
+    func hear(_ frame: PitchFrame) {
+        guard playMode == .myTurn, isPlaying else { return }
+        syncTracker()
+        tracker.hear(frame, playhead: beat)
+    }
+
+    /// Moves past the notes being waited for without hearing them.
+    func skipStep() {
+        guard playMode == .myTurn else { return }
+        syncTracker()
+        tracker.skip()
     }
 
     private func silence() {
@@ -135,21 +191,31 @@ final class PlaybackEngine {
         defer { lastTimestamp = now }
         guard isPlaying, let last = lastTimestamp else { return }
         let elapsed = min(max(now - last, 0), 0.1)
-        let newBeat = beat + elapsed * currentBPM / 60.0
+        var newBeat = beat + elapsed * currentBPM / 60.0
 
-        // Release before triggering so a repeated note is re-struck cleanly.
-        for (pitch, end) in sounding where end <= newBeat {
-            synth.noteOff(pitch)
-            sounding[pitch] = nil
-        }
-        let notes = score.notes
-        while nextIndex < notes.count, notes[nextIndex].onset <= newBeat {
-            let note = notes[nextIndex]
-            nextIndex += 1
-            guard note.hand != handMode.quietHand else { continue }
-            if sounding[note.pitch] != nil { synth.noteOff(note.pitch) }
-            synth.noteOn(note.pitch, velocity: note.velocity)
-            sounding[note.pitch] = note.end
+        if playMode == .myTurn {
+            // Silent: the player makes the sound. The playhead stops at the next notes until heard.
+            syncTracker()
+            let allowed = tracker.hold(newBeat)
+            let waiting = allowed < newBeat - 1e-9
+            if waiting != isWaiting { isWaiting = waiting }
+            newBeat = allowed
+            nextIndex = score.firstNoteIndex(onsetAtLeast: newBeat)
+        } else {
+            // Release before triggering so a repeated note is re-struck cleanly.
+            for (pitch, end) in sounding where end <= newBeat {
+                synth.noteOff(pitch)
+                sounding[pitch] = nil
+            }
+            let notes = score.notes
+            while nextIndex < notes.count, notes[nextIndex].onset <= newBeat {
+                let note = notes[nextIndex]
+                nextIndex += 1
+                guard note.hand != handMode.quietHand else { continue }
+                if sounding[note.pitch] != nil { synth.noteOff(note.pitch) }
+                synth.noteOn(note.pitch, velocity: note.velocity)
+                sounding[note.pitch] = note.end
+            }
         }
 
         beat = newBeat
@@ -161,6 +227,7 @@ final class PlaybackEngine {
         if newBeat >= endBeat + 1 {
             pause()
             beat = endBeat
+            if isWaiting { isWaiting = false }
             finishedCount += 1
         }
     }

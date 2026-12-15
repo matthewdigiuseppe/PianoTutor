@@ -18,8 +18,11 @@ struct PlayerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var engine: PlaybackEngine
     @State private var mode: DisplayMode
+    @State private var mic = MicListener()
     @State private var showInfo = false
     @State private var showFinish = false
+    /// Whether the run that just ended was played by the person (true) or by the app.
+    @State private var finishedByPlaying = false
     private let layout: KeyboardLayout
 
     private var theme: Theme { Theme.named(themeID) }
@@ -45,16 +48,23 @@ struct PlayerView: View {
                     }
                 }
             }
-            KeyboardPane(engine: engine, layout: layout, theme: theme)
+            KeyboardPane(engine: engine, mic: mic, layout: layout, theme: theme)
                 .frame(height: 96)
-            ControlBar(engine: engine, theme: theme)
+            ControlBar(engine: engine, mic: mic, theme: theme, setMode: setMode)
         }
         .background(theme.chrome)
         .overlay {
             if showFinish {
                 FinishCard(theme: theme,
+                           played: finishedByPlaying,
                            playAgain: {
                                showFinish = false
+                               engine.restart()
+                               engine.play()
+                           },
+                           myTurn: {
+                               showFinish = false
+                               setMode(.myTurn)
                                engine.restart()
                                engine.play()
                            },
@@ -87,16 +97,31 @@ struct PlayerView: View {
                 .presentationDetents([.medium])
         }
         .onChange(of: engine.finishedCount) { _, _ in
-            PracticeLog.markFinished(piece.id)
+            // The star is for playing it yourself, not for listening to the app play.
+            finishedByPlaying = engine.playMode == .myTurn
+            if finishedByPlaying { PracticeLog.markFinished(piece.id) }
             withAnimation(.spring(duration: 0.4)) { showFinish = true }
         }
         .onAppear {
+            if LaunchOptions.myTurn { setMode(.myTurn) }
             if LaunchOptions.autoplay && !engine.isPlaying {
                 engine.play()
             }
         }
         .onDisappear {
             engine.pause()
+            mic.stop()
+        }
+    }
+
+    private func setMode(_ mode: PlaybackEngine.PlayMode) {
+        engine.setPlayMode(mode)
+        if mode == .myTurn {
+            let engine = engine
+            mic.onFrame = { frame in engine.hear(frame) }
+            mic.start()
+        } else {
+            mic.stop()
         }
     }
 }
@@ -132,6 +157,7 @@ private struct FallingPane: View {
 
 private struct KeyboardPane: View {
     let engine: PlaybackEngine
+    let mic: MicListener
     let layout: KeyboardLayout
     let theme: Theme
 
@@ -140,16 +166,29 @@ private struct KeyboardPane: View {
         for note in engine.score.soundingNotes(at: engine.beat) where note.hand != engine.handMode.quietHand {
             pressed[note.pitch] = note.hand
         }
-        return KeyboardView(layout: layout, theme: theme, pressed: pressed)
+        return KeyboardView(layout: layout, theme: theme, pressed: pressed,
+                            heard: engine.playMode == .myTurn ? Set(mic.heard) : [])
     }
 }
 
 private struct ControlBar: View {
     @Bindable var engine: PlaybackEngine
+    let mic: MicListener
     let theme: Theme
+    let setMode: (PlaybackEngine.PlayMode) -> Void
 
     var body: some View {
         VStack(spacing: 10) {
+            Picker("Who plays", selection: Binding(get: { engine.playMode }, set: { setMode($0) })) {
+                Text("Listen").tag(PlaybackEngine.PlayMode.listen)
+                Text("My turn").tag(PlaybackEngine.PlayMode.myTurn)
+            }
+            .pickerStyle(.segmented)
+
+            if engine.playMode == .myTurn {
+                MyTurnStatus(engine: engine, mic: mic, theme: theme)
+            }
+
             HStack(spacing: 12) {
                 Slider(value: Binding(get: { max(engine.beat, 0) },
                                       set: { engine.seek(to: $0) }),
@@ -238,24 +277,77 @@ private struct SpeedButton: View {
     }
 }
 
+/// What the microphone is doing, and a way past a note it will not hear.
+private struct MyTurnStatus: View {
+    let engine: PlaybackEngine
+    let mic: MicListener
+    let theme: Theme
+
+    private var text: String {
+        switch mic.state {
+        case .off, .starting:
+            return "Starting the microphone…"
+        case .denied:
+            return "The microphone is switched off for PianoTutor. Turn it on in Settings."
+        case .unavailable(let reason):
+            return reason
+        case .listening:
+            if !engine.isPlaying { return "Press play, then play the keys as they reach the line." }
+            return engine.isWaiting ? "Your turn: play the lit keys" : "Listening…"
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: mic.state == .listening ? "mic.fill" : "mic.slash.fill")
+                .foregroundStyle(theme.accent)
+            Text(text)
+                .font(.system(.footnote, design: .rounded).weight(.semibold))
+                .lineLimit(2)
+            Spacer(minLength: 4)
+            if mic.state == .listening {
+                LevelBar(level: mic.level, color: theme.accent)
+                    .frame(width: 54, height: 8)
+            }
+            if engine.isWaiting {
+                Button("Skip") { engine.skipStep() }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .accessibilityLabel("Skip these notes")
+            }
+        }
+        .frame(minHeight: 30)
+    }
+}
+
 private struct FinishCard: View {
     let theme: Theme
+    /// True when the person played it; false when the app played it.
+    let played: Bool
     let playAgain: () -> Void
+    let myTurn: () -> Void
     let moreSongs: () -> Void
 
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: "star.fill")
+            Image(systemName: played ? "star.fill" : "music.note")
                 .font(.system(size: 54))
-                .foregroundStyle(Color(hex: 0xF5B301))
-            Text("You reached the end!")
+                .foregroundStyle(played ? Color(hex: 0xF5B301) : theme.accent)
+            Text(played ? "You played it to the end!" : "That is the whole song")
                 .font(.system(.title2, design: .rounded).weight(.bold))
-            Text("A star is on this song now.")
+            Text(played ? "A star is on this song now." : "Ready to try it yourself?")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             HStack(spacing: 12) {
-                Button("Play again", action: playAgain)
-                    .buttonStyle(.borderedProminent)
+                if played {
+                    Button("Play again", action: playAgain)
+                        .buttonStyle(.borderedProminent)
+                } else {
+                    Button("My turn", action: myTurn)
+                        .buttonStyle(.borderedProminent)
+                    Button("Listen again", action: playAgain)
+                        .buttonStyle(.bordered)
+                }
                 Button("More songs", action: moreSongs)
                     .buttonStyle(.bordered)
             }

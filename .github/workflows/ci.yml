@@ -21,7 +21,7 @@ jobs:
           swift --version
 
       - name: Unit tests (PianoCore)
-        run: swift test --package-path Packages/PianoCore
+        run: swift test -c release -Xswiftc -enable-testing --package-path Packages/PianoCore
 
       - name: Build app for the iOS Simulator
         run: |
@@ -59,6 +59,7 @@ jobs:
             xcrun simctl boot "$device" || true
             xcrun simctl bootstatus "$device" -b
             xcrun simctl install "$device" "$APP"
+            xcrun simctl privacy "$device" grant microphone com.digiuseppe.PianoTutor || true
             run() { # name, seconds, launch arguments...
               local name=$1 seconds=$2; shift 2
               xcrun simctl terminate "$device" com.digiuseppe.PianoTutor 2>/dev/null || true
@@ -73,8 +74,10 @@ jobs:
             run "$2-3-library-bold" 6 -themeID bold
             run "$2-4-player-pastel" 14 -themeID pastel -openPiece greensleeves-easy -autoplay
             run "$2-5-player-bold" 12 -themeID bold -openPiece jingle-bells-easy -autoplay -mute
+            run "$2-6-my-turn" 12 -themeID pastel -openPiece jingle-bells-easy -autoplay -myTurn
             if [ "$2" = ipad ]; then
-              run "$2-6-player-classic-midi" 10 -themeID classic -openPiece fur-elise -autoplay -mute
+              run "$2-7-player-classic-midi" 10 -themeID classic -openPiece fur-elise -autoplay -mute
+              run "$2-8-sound-check" 8 -themeID pastel -soundCheck
             fi
             xcrun simctl shutdown "$device" || true
           }

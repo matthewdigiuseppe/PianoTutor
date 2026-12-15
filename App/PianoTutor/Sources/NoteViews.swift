@@ -88,6 +88,8 @@ struct KeyboardView: View {
     let layout: KeyboardLayout
     let theme: Theme
     let pressed: [Int: Hand]
+    /// Keys the microphone hears right now; each gets a dot.
+    let heard: Set<Int>
 
     var body: some View {
         Canvas { context, size in
@@ -115,6 +117,18 @@ struct KeyboardView: View {
                 let shape = Path(roundedRect: rect, cornerRadius: min(4, keyWidth / 5))
                 let fill = pressed[pitch].map { theme.color(for: $0) } ?? theme.blackKey
                 context.fill(shape, with: .color(fill))
+            }
+
+            // A dot on every key the microphone hears.
+            for pitch in heard {
+                guard let frame = layout.frame(for: pitch) else { continue }
+                let isBlack = KeyboardLayout.isBlack(pitch)
+                let radius = min(keyWidth * (isBlack ? 0.22 : 0.3), 9)
+                let center = CGPoint(x: (CGFloat(frame.x) + CGFloat(frame.width) / 2) * keyWidth,
+                                     y: isBlack ? size.height * 0.62 - radius - 6 : size.height - radius - 22)
+                let dot = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
+                context.fill(dot, with: .color(Color(hex: 0xF5B301)))
+                context.stroke(dot, with: .color(.white), lineWidth: 1.5)
             }
         }
         .accessibilityLabel("Keyboard")

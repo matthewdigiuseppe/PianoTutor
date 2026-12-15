@@ -42,7 +42,7 @@ developer membership extends that to a year.
 ## Tests
 
 ```
-swift test --package-path Packages/PianoCore
+swift test -c release -Xswiftc -enable-testing --package-path Packages/PianoCore
 ```
 
 The suite also loads every file in `App/PianoTutor/Scores`. GitHub Actions runs the tests and a
